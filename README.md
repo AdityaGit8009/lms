@@ -69,3 +69,18 @@ Feature tests exercise administrator setup, student approval and revocation, rol
 - `tests/Feature` contains the request-level regression suite.
 
 Maintained by Aditya Pratap Vishwakarma. [GitHub profile](https://github.com/AdityaGit8009)
+
+## Public preview
+
+[Open the read-only preview](https://adityagit-lms-feedback.vercel.app) to explore course feedback report using synthetic records. The preview serves a static report snapshot, with browsing and filtering handled in the browser.
+
+After installing the application dependencies, run `php tools/generate-preview.php` from the repository root to regenerate the report from an isolated SQLite in-memory database. Serve `preview/` with a static server to open the preview locally.
+
+To package the same four files for Vercel, run the staging command below with a fresh directory. Link that directory to the preview project before deploying.
+
+```sh
+node tools/stage-preview.mjs ../workflow-preview-release
+cd ../workflow-preview-release
+vercel link --project adityagit-lms-feedback
+vercel deploy --prod --prebuilt
+```
