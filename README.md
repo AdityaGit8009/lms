@@ -50,13 +50,15 @@ Use PHP 8.2 or a compatible newer release, Composer 2, and MySQL with the PDO My
 
 ## Validation
 
+Run `php --ri pdo_sqlite` to check SQLite support in your PHP CLI. The PHPUnit configuration selects SQLite in memory and clears `DB_URL` for the test process. The application continues to use MySQL when started through Artisan.
+
 ```sh
 php artisan route:list
 php artisan view:cache
 php artisan test
 ```
 
-PHPUnit starts with an in-memory SQLite database. Feature tests exercise administrator setup, student approval and revocation, role checks, QR attendance, and feedback from form authoring through submission and reporting. Running `php artisan view:clear` removes the compiled local views.
+Feature tests exercise administrator setup, student approval and revocation, role checks, QR attendance, and feedback from form authoring through submission and reporting. Running `php artisan view:clear` removes the compiled local views.
 
 ## Where to make changes
 
